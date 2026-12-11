@@ -1,0 +1,86 @@
+import { Component } from '@angular/core';
+import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import {
+  addOutline,
+  alertCircleOutline,
+  arrowBackOutline,
+  arrowForwardOutline,
+  briefcaseOutline,
+  calendarOutline,
+  callOutline,
+  checkmarkCircleOutline,
+  chevronForwardOutline,
+  closeOutline,
+  cloudOfflineOutline,
+  createOutline,
+  documentTextOutline,
+  downloadOutline,
+  ellipsisHorizontalOutline,
+  homeOutline,
+  keyOutline,
+  lockClosedOutline,
+  logInOutline,
+  logOutOutline,
+  menuOutline,
+  peopleOutline,
+  personAddOutline,
+  printOutline,
+  refreshOutline,
+  searchOutline,
+  settingsOutline,
+  shieldCheckmarkOutline,
+  statsChartOutline,
+  swapHorizontalOutline,
+  timeOutline,
+  trashOutline,
+  walletOutline,
+} from 'ionicons/icons';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [IonApp, IonRouterOutlet],
+  template: `<ion-app>
+    <ion-router-outlet></ion-router-outlet>
+  </ion-app>`,
+})
+export class AppComponent {
+  constructor() {
+    addIcons({
+      addOutline,
+      alertCircleOutline,
+      arrowBackOutline,
+      arrowForwardOutline,
+      briefcaseOutline,
+      calendarOutline,
+      callOutline,
+      checkmarkCircleOutline,
+      chevronForwardOutline,
+      closeOutline,
+      cloudOfflineOutline,
+      createOutline,
+      documentTextOutline,
+      downloadOutline,
+      ellipsisHorizontalOutline,
+      homeOutline,
+      keyOutline,
+      lockClosedOutline,
+      logInOutline,
+      logOutOutline,
+      menuOutline,
+      peopleOutline,
+      personAddOutline,
+      printOutline,
+      refreshOutline,
+      searchOutline,
+      settingsOutline,
+      shieldCheckmarkOutline,
+      statsChartOutline,
+      swapHorizontalOutline,
+      timeOutline,
+      trashOutline,
+      walletOutline,
+    });
+  }
+}

@@ -1,0 +1,28 @@
+# OT Tracking API - Apache front controller
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve existing files (there are none in normal use) directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else goes to the JSON API front controller.
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Never expose the configuration file.
+<FilesMatch "^(config\.php|config\.sample\.php)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# PHP uploads are not used by this API.
+<IfModule mod_php.c>
+    php_flag display_errors off
+</IfModule>

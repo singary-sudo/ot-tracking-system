@@ -1,0 +1,49 @@
+# OT Tracking PWA - Apache configuration
+# Works in a sub-directory (e.g. /demos/ot-tracking/) without RewriteBase.
+
+Options -Indexes
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # API front controller. It also works when per-directory .htaccess
+    # overrides are disabled for sub-folders.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^api/ api/index.php [L,QSA]
+
+    # Serve real files and directories directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else is the SPA (hash routing also works without this).
+    RewriteRule . index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Strict-Transport-Security "max-age=31536000"
+
+    # Never cache the shell or the service worker.
+    <FilesMatch "^(index\.html|ngsw\.json|ngsw-worker\.js|manifest\.webmanifest)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </FilesMatch>
+
+    # Hashed build assets can be cached for a year.
+    <FilesMatch "\.[0-9a-f]{8,}\.(js|css|woff2?|png|jpg|svg)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Protect the database dump, installer lock, API configuration and docs.
+<FilesMatch "(^config\.php$|\.(md|sql|lock)$)">
+    Require all denied
+</FilesMatch>
