@@ -7,7 +7,7 @@ namespace OT\Core;
  * Password hashing.
  *
  * New passwords use PHP's password_hash() (bcrypt/argon2 depending on PHP).
- * Legacy Access passwords use SHA-256 over "salt|password", then 999 rounds
+ * Legacy SHA-256 passwords use SHA-256 over "salt|password", then 999 rounds
  * of SHA-256 over "previousHash|salt". They are upgraded transparently on
  * the first successful login.
  */

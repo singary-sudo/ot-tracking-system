@@ -5,8 +5,8 @@ trusted office network or a demo, not as a hardened internet-facing service.
 
 ## Implemented
 
-- **Passwords**: `password_hash()` (bcrypt) for new passwords. Legacy Access
-  SHA-256 + salt hashes are verified and upgraded on first login.
+- **Passwords**: `password_hash()` (bcrypt) for new passwords. Legacy SHA-256
+  + salt hashes are verified and upgraded on first login.
 - **JWT**: HS256, random secret, 12-hour expiry, signature checked with
   `hash_equals`; the user and role are re-read from the database on every request.
 - **Authorisation**: server-side role checks (`Clerk`, `Officer`,

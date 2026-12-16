@@ -1,6 +1,6 @@
 -- OT Tracking System - fictional sample data for the public repository
 -- All names, phone numbers, remarks and references are invented.
--- Generated from the same shape as the private Access migration.
+-- Generated from the same shape as the private source database.
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 

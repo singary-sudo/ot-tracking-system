@@ -7,8 +7,8 @@ A complete overtime (OT) and time-off-in-lieu (TOIL) tracking system for a small
 - **Database**: MySQL 5.7+ / MariaDB 10.4+
 - **Reports**: five A4 print layouts, including OT application and TOIL forms
 
-The project was migrated from an existing Microsoft Access system.  
-The data in this repository is **fictional sample data**; no client data is included.
+This is a complete full-stack system: Angular/Ionic PWA frontend, PHP 8 REST API and MySQL.
+The data in this repository is **fictional sample data**; no real client data is included.
 
 ---
 

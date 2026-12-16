@@ -1,7 +1,7 @@
 # OT Tracking PWA · 部署指南
 
 > Angular 22 + Ionic 9 PWA（前端）＋ PHP 8 + MySQL（後端）
-> 功能對等 Access 版：登入、4 級角色、OT／補假、期初結餘、月／年／結餘報表、OT 申請表、TOIL、使用者管理、稽核、系統設定。
+> 功能包括：登入、4 級角色、OT／補假、期初結餘、月／年／結餘報表、OT 申請表、TOIL、使用者管理、稽核、系統設定。
 
 ---
 
@@ -91,7 +91,7 @@ mysql -u ot_user -p ot_tracking < db\seed.sql
 
 期初結餘管理密碼：`admin123`
 
-> 這些密碼沿用 Access 版的 SHA-256 雜湊，**首次登入後會自動升級為 bcrypt**，無需重設。
+> 這些示範密碼使用舊式 SHA-256 雜湊，**首次登入後會自動升級為 bcrypt**，無需重設。
 > 正式使用前，請以 `mgr` 登入 →「系統設定」填部門名稱／報表標題、更改管理密碼；
 > 再到「使用者管理」更改示範帳號密碼或建立真實員工。
 
@@ -159,10 +159,10 @@ Service Worker 會快取應用程式外殼，離線時可開啟介面；資料�
 
 ---
 
-## 9. 由 Access 遷移的資料
+## 9. 示範資料
 
 - 4 個帳號、34 筆交易（21 EARN／10 USE／3 期初）、21 條稽核紀錄。
-- 結餘與 Access 版完全一致：`mgr 29.50`、`senior 18.00`、`officer 43.00`、`clerk 13.00`，合計 `103.50`。
+- 四名員工結餘：`mgr 29.50`、`senior 18.00`、`officer 43.00`、`clerk 13.00`，合計 `103.50`。
 - 期初結餘以 `1900-01-01` 儲存，任何年／月區間都會計入。
 - 舊密碼演算法：`SHA-256(salt|password)` 後再做 999 次 `SHA-256(hash|salt)`；PHP 登入時驗證並透明升級為 bcrypt。
 
@@ -192,7 +192,7 @@ api/
   src/Controllers/      Auth, Meta, Transaction, Report, User, Admin, Audit
 db/
   schema.sql            資料表、索引、view
-  seed.sql              Access 遷移資料
+seed.sql              示範資料
 web/                    Angular/Ionic 原始碼（不部署）
 ```
 
