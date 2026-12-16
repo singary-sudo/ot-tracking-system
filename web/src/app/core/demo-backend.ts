@@ -96,10 +96,10 @@ function csvCell(value: string | number): string {
 }
 
 /**
- * In-browser API used by the static Cloudflare demo build.
+ * In-browser API used by the demo configuration.
  *
- * The real application talks to the PHP/MySQL API. For the public portfolio
- * demo we keep the exact same endpoints and data model, but run everything in
+ * The main application talks to the PHP/MySQL API. The demo configuration
+ * keeps the exact same endpoints and data model, but runs everything in
  * memory (resetting on page reload). Passwords are the published demo ones.
  */
 @Injectable({ providedIn: 'root' })
