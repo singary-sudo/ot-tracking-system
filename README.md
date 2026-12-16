@@ -56,6 +56,10 @@ Browser --HTTPS + Bearer JWT--> api/index.php
 
 ## Quick start (local)
 
+> First time running this project? Follow the beginner-friendly
+> [INSTALL.md](INSTALL.md): Windows + XAMPP steps, macOS/Linux commands,
+> database import, API config, two terminals and troubleshooting.
+
 ### 1. Requirements
 
 - PHP 8.0+ with `pdo_mysql`, `mbstring`, `openssl`
