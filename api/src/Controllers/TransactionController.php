@@ -138,11 +138,31 @@ final class TransactionController
         $transType = Input::str($body, 'transType', '', 20);
         Input::oneOf($transType, ['EARN', 'USE'], 'transType');
 
-        $hours = Input::hours((string)($body['hours'] ?? ''));
+        $hours = Input::hours((string)($body['hours'] ?? ''), false, 60.0);
+        if (abs($hours * 2 - round($hours * 2)) > 0.00001) {
+            throw new ApiException('invalid_hours', '時數必須以 30 分鐘（0.5 小時）為單位。', 422);
+        }
         $remarks = Input::str($body, 'remarks', '', 500);
         $sourceDoc = Input::str($body, 'sourceDoc', '', 50);
 
         $id = Db::transaction(static function () use ($targetId, $transDate, $transType, $hours, $remarks, $sourceDoc, $user): int {
+            if ($transType === 'EARN') {
+                $monthStart = substr($transDate, 0, 7) . '-01';
+                $nextMonth = date('Y-m-d', strtotime($monthStart . ' +1 month'));
+                $already = (float) Db::scalar(
+                    "SELECT COALESCE(SUM(hours), 0) FROM transactions
+                     WHERE user_id = ? AND trans_type = 'EARN' AND trans_date >= ? AND trans_date < ?",
+                    [$targetId, $monthStart, $nextMonth]
+                );
+                if (round($already + $hours, 2) > 60.0) {
+                    $remaining = max(0.0, round(60.0 - $already, 2));
+                    throw new ApiException(
+                        'monthly_ot_cap',
+                        '本月超時工作已達 60 小時上限，尚餘 ' . number_format($remaining, 1, '.', '') . ' 小時，不能儲存。經理亦不能超額。',
+                        422
+                    );
+                }
+            }
             Db::exec(
                 'INSERT INTO transactions (user_id, trans_date, trans_type, hours, remarks, source_doc, created_by, created_at)
                  VALUES (?, ?, ?, ?, ?, ?, ?, NOW())',

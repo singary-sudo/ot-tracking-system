@@ -8,7 +8,7 @@ import {
   IonIcon,
   IonSelect,
   IonSelectOption,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { AuthService } from '../core/auth.service';
 import { MONTHS } from '../core/format';
 import { PageHeaderComponent } from '../shared/page-header.component';

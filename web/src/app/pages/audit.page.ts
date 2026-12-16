@@ -9,7 +9,7 @@ import {
   IonSelect,
   IonSelectOption,
   IonSpinner,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { ApiService, errorMessage } from '../core/api.service';
 import { AuditPage as AuditResponse, AuditRow } from '../core/models';
 import { PageHeaderComponent } from '../shared/page-header.component';

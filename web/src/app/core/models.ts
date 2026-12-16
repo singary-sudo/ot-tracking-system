@@ -246,6 +246,7 @@ export interface ToilReport extends ReportBase {
   orderNo: string;
   date: string;
   dateText: string;
+  printDateText: string;
   hours: number;
   from: string;
   to: string;

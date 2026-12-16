@@ -12,7 +12,7 @@ import {
   IonToolbar,
   IonTitle,
   IonButtons,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { ApiService, errorMessage } from '../core/api.service';
 import { OpeningBalanceRow } from '../core/models';
 import { hours, roleShort } from '../core/format';

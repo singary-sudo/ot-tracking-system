@@ -1,6 +1,6 @@
 # OT Tracking PWA · 部署指南
 
-> Angular 20 + Ionic 8 PWA（前端）＋ PHP 8 + MySQL（後端）
+> Angular 22 + Ionic 9 PWA（前端）＋ PHP 8 + MySQL（後端）
 > 功能對等 Access 版：登入、4 級角色、OT／補假、期初結餘、月／年／結餘報表、OT 申請表、TOIL、使用者管理、稽核、系統設定。
 
 ---

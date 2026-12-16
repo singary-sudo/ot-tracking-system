@@ -593,8 +593,26 @@ export class DemoBackend {
     const type = String(data['transType'] ?? '');
     if (type !== 'EARN' && type !== 'USE') this.fail(422, 'invalid_input', '交易類別不正確。');
     const amount = Number(data['hours']);
-    if (!Number.isFinite(amount) || amount <= 0 || amount > 10000) {
-      this.fail(422, 'invalid_hours', '請輸入有效的時數（大於 0）。');
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 60) {
+      this.fail(422, 'invalid_hours', '請輸入有效的時數（0.5–60 小時）。');
+    }
+    if (Math.abs(amount * 2 - Math.round(amount * 2)) > 0.00001) {
+      this.fail(422, 'invalid_hours', '時數必須以 30 分鐘（0.5 小時）為單位。');
+    }
+    if (type === 'EARN') {
+      const month = date.slice(0, 7);
+      const already = round(
+        this.transactions
+          .filter((tx) => tx.userId === targetId && tx.type === 'EARN' && tx.date.startsWith(month))
+          .reduce((sum, tx) => sum + tx.hours, 0)
+      );
+      if (round(already + amount) > 60) {
+        this.fail(
+          422,
+          'monthly_ot_cap',
+          `本月超時工作已達 60 小時上限，尚餘 ${hours(Math.max(0, 60 - already))} 小時，不能儲存。經理亦不能超額。`
+        );
+      }
     }
     const tx: DemoTx = {
       id: this.nextTxId++,

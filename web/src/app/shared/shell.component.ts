@@ -12,7 +12,7 @@ import {
   IonRouterOutlet,
   IonSplitPane,
   MenuController,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { AuthService } from '../core/auth.service';
 import { initials, roleLabel } from '../core/format';
 import { environment } from '../../environments/environment';

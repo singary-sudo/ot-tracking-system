@@ -134,7 +134,7 @@ import { hours } from '../core/format';
               <div style="font-size:8pt;margin-top:3px">Applicant</div>
               <div style="display:flex;gap:6px;align-items:baseline;font-size:9pt;margin-top:18px">
                 <span>Date :</span>
-                <span style="flex:1;border-bottom:0.6pt solid #333;height:18px"></span>
+                <span style="flex:1;border-bottom:0.6pt solid #333">{{ r.printDateText }}</span>
               </div>
             </div>
             <div>

@@ -8,7 +8,7 @@ import {
   IonIcon,
   IonMenuButton,
   IonToolbar,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { AuthService } from '../core/auth.service';
 import { initials, roleShort } from '../core/format';
 

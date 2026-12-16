@@ -2,7 +2,7 @@
 
 A complete overtime (OT) and time-off-in-lieu (TOIL) tracking system for a small office.
 
-- **Frontend**: Angular 20 + Ionic 8 PWA (installable, offline app shell)
+- **Frontend**: Angular 22 + Ionic 9 PWA (installable, offline app shell)
 - **Backend**: PHP 8 REST API (no Composer dependencies)
 - **Database**: MySQL 5.7+ / MariaDB 10.4+
 - **Reports**: five A4 print layouts, including OT application and TOIL forms
@@ -19,6 +19,9 @@ The data in this repository is **fictional sample data**; no client data is incl
 | Login, 4 role tiers | Clerk → Officer → Senior Officer → Mgr |
 | OT earned / time-off used | Running balance = opening + earned − used |
 | Opening balance | Protected by a separate administrative password |
+| Monthly OT cap | 60 hours per employee per month; manager cannot override |
+| Half-hour entry | 0.5–60.0 hours, selected in 30-minute steps |
+| TOIL print date | Applicant date auto-filled with the print date |
 | Monthly statement | A4, signature blocks for staff / reviewer / manager |
 | Yearly statement | 12 months, closing balance per month |
 | Balance list | All staff, totals, manager approval block |
@@ -34,7 +37,7 @@ The data in this repository is **fictional sample data**; no client data is incl
 ## Architecture
 
 ```
-web/        Angular 20 + Ionic 8 PWA
+web/        Angular 22 + Ionic 9 PWA
   src/app/  pages, print layouts, core services
 api/        PHP 8 front controller + controllers + core classes
   src/Core/ Db, Auth (JWT), Calc, ReportBuilder, Settings
@@ -57,7 +60,7 @@ Browser --HTTPS + Bearer JWT--> api/index.php
 
 - PHP 8.0+ with `pdo_mysql`, `mbstring`, `openssl`
 - MySQL 5.7+ / MariaDB 10.4+
-- Node.js 20+ (only for the frontend)
+- Node.js 22.22+ or 24.15+ (only for the frontend; Angular 22 requirement)
 
 ### 2. Database
 
@@ -124,7 +127,7 @@ See [DEPLOY.md](DEPLOY.md) for Apache/Nginx configuration, HTTPS and troubleshoo
 
 ## Testing
 
-The PHP API was tested with 83 integration checks covering:
+The PHP API was tested with 83 baseline integration checks plus the v1.2 rules:
 
 - login, JWT, rate limiting
 - role isolation (Clerk/Officer/Mgr)
@@ -132,6 +135,7 @@ The PHP API was tested with 83 integration checks covering:
 - OT application and TOIL data
 - opening balance gate
 - user management, audit CSV, settings
+- monthly 60-hour cap (including manager), half-hour validation, TOIL print date
 
 Frontend flows were checked with Chrome headless: no console/page errors,
 five A4 PDFs render as one page each, and the PWA service worker registers.

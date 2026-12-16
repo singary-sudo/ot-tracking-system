@@ -319,6 +319,7 @@ final class ReportBuilder
             'orderNo'       => $orderNo,
             'date'          => $date,
             'dateText'      => date('d/m/Y', strtotime($date)),
+            'printDateText' => date('d/m/Y'),
             'hours'         => $hours,
             'from'          => $from,
             'to'            => $to,

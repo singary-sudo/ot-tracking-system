@@ -12,7 +12,7 @@ import {
   IonSelect,
   IonSelectOption,
   IonSpinner,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { ApiService, errorMessage } from '../core/api.service';
 import { AuthService } from '../core/auth.service';
 import { BalanceRow, Transaction } from '../core/models';
@@ -99,22 +99,30 @@ interface CreateResponse {
 
               <div class="field">
                 <label>日期 Date <span class="req">*</span></label>
-                <ion-input type="date" [(ngModel)]="transDate" fill="outline"></ion-input>
+                <ion-input type="date" [(ngModel)]="transDate" (ionChange)="onDateChange()" fill="outline"></ion-input>
               </div>
 
               <div class="field">
                 <label>時數 Hours <span class="req">*</span></label>
-                <ion-input
-                  type="number"
-                  inputmode="decimal"
-                  step="0.25"
-                  min="0.25"
-                  max="10000"
+                <ion-select
                   [(ngModel)]="hoursInput"
-                  placeholder="例如：4 或 2.5"
+                  interface="popover"
+                  placeholder="選擇時數（30 分鐘為單位）"
                   fill="outline"
-                ></ion-input>
-                <span class="help">最多兩位小數，上限 10,000 小時。</span>
+                >
+                  @for (h of hourOptions; track h) {
+                    <ion-select-option [value]="h" [disabled]="transType === 'EARN' && h > remainingCap()">
+                      {{ hours(h) }} 小時
+                    </ion-select-option>
+                  }
+                </ion-select>
+                <span class="help">每格 30 分鐘（0.5 小時）；每月超時工作上限定於 60 小時。</span>
+                @if (transType === 'EARN') {
+                  <div class="month-cap" [class.limit]="remainingCap() <= 0">
+                    <ion-icon name="time-outline"></ion-icon>
+                    本月已賺 {{ hours(monthEarned()) }} / 60 小時 · 尚餘 {{ hours(remainingCap()) }}
+                  </div>
+                }
               </div>
 
               <div class="field span-2">
@@ -387,6 +395,24 @@ interface CreateResponse {
         line-height: 1.55;
       }
 
+      .month-cap {
+        margin-top: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: #eaf5ef;
+        color: #0f6b4c;
+        font-size: 11px;
+        font-weight: 650;
+      }
+
+      .month-cap.limit {
+        background: #fdecea;
+        color: #b03a34;
+      }
+
       @media (max-width: 980px) {
         .entry-grid {
           grid-template-columns: 1fr;
@@ -414,6 +440,8 @@ export class EntryPage {
   readonly hours = hours;
   readonly dateText = dateText;
   readonly Math = Math;
+  readonly hourOptions = Array.from({ length: 120 }, (_, index) => (index + 1) / 2);
+  readonly monthEarned = signal(0);
 
   transType: 'EARN' | 'USE' = 'EARN';
   userId = this.auth.user()?.id ?? 0;
@@ -437,6 +465,10 @@ export class EntryPage {
     return this.transType === 'USE' ? -value : value;
   }
 
+  remainingCap(): number {
+    return Math.max(0, Math.round((60 - this.monthEarned()) * 2) / 2);
+  }
+
   constructor() {
     const type = this.route.snapshot.queryParamMap.get('type');
     if (type === 'USE') {
@@ -445,14 +477,39 @@ export class EntryPage {
     this.userId = this.auth.user()?.id ?? 0;
     void this.loadBalances();
     void this.loadRecent();
+    void this.loadMonthEarned();
   }
 
   onTypeChange(): void {
     this.error.set(null);
   }
 
+  onDateChange(): void {
+    this.error.set(null);
+    void this.loadMonthEarned();
+  }
+
   onEmployeeChange(): void {
     void this.loadRecent();
+    void this.loadMonthEarned();
+  }
+
+  async loadMonthEarned(): Promise<void> {
+    const [year, month] = (this.transDate || '').split('-').map(Number);
+    if (!year || !month) {
+      this.monthEarned.set(0);
+      return;
+    }
+    try {
+      const response = await this.api.get<{ rows: { userId: number; earnedHours: number }[] }>(
+        '/summary/monthly',
+        { year, month, userId: this.userId }
+      );
+      const row = response.rows.find((item) => item.userId === this.userId) ?? response.rows[0];
+      this.monthEarned.set(row?.earnedHours ?? 0);
+    } catch {
+      this.monthEarned.set(0);
+    }
   }
 
   async loadBalances(): Promise<void> {
@@ -482,6 +539,7 @@ export class EntryPage {
     this.sourceDoc = '';
     this.transDate = todayIso();
     this.error.set(null);
+    void this.loadMonthEarned();
   }
 
   async save(keepOpen: boolean): Promise<void> {
@@ -496,11 +554,19 @@ export class EntryPage {
       return;
     }
     if (!Number.isFinite(value) || value <= 0) {
-      this.error.set('請輸入有效的時數（大於 0）。');
+      this.error.set('請選擇有效的時數（大於 0）。');
       return;
     }
-    if (value > 10000) {
-      this.error.set('時數超出合理範圍（最多 10,000 小時）。');
+    if (Math.abs(value * 2 - Math.round(value * 2)) > 0.00001) {
+      this.error.set('時數必須以 30 分鐘（0.5 小時）為單位。');
+      return;
+    }
+    if (value > 60) {
+      this.error.set('每筆時數上限為 60 小時。');
+      return;
+    }
+    if (this.transType === 'EARN' && value > this.remainingCap() + 0.00001) {
+      this.error.set(`本月超時工作尚餘 ${hours(this.remainingCap())} 小時，不能超過 60 小時上限。`);
       return;
     }
 
@@ -518,6 +584,7 @@ export class EntryPage {
       await this.ui.toast(response.message);
       await this.loadBalances();
       await this.loadRecent();
+      await this.loadMonthEarned();
 
       const printIt = await this.ui.confirm({
         header: '列印申請表',
