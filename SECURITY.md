@@ -1,7 +1,7 @@
 # Security Notes
 
 This is a small internal system. The default deployment is intended for a
-trusted office network or a demo, not as a hardened internet-facing service.
+trusted office network or a demonstration, not as a hardened internet-facing service.
 
 ## Implemented
 
@@ -37,15 +37,15 @@ trusted office network or a demo, not as a hardened internet-facing service.
 
 ## Before production
 
-1. Change every demo password and the opening-balance password.
+1. Change every sample password and the opening-balance password.
 2. Use a strong, unique `jwt_secret` and keep `api/config.php` out of Git.
 3. Replace the sample staff data with real data only on a private deployment.
 4. Add HTTPS and a backup routine (database dump + file backup).
 5. Consider CSP, shorter JWT lifetime, token revocation and 2FA.
 6. Keep PHP and MySQL patched; on shared hosting this is the provider's job.
 
-## Public demo warning
+## Public deployment warning
 
 If this repository is deployed publicly with the sample accounts, anyone can
-sign in as the manager and modify data. For a public demo, create a restricted
-demo account or make the instance read-only.
+sign in as the manager and modify data. For a public deployment, create a restricted
+account or make the instance read-only.

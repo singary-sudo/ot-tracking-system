@@ -55,7 +55,7 @@ FLUSH PRIVILEGES;
 
 1. 開啟 `https://你的網址/demos/ot-tracking/install/`
 2. 填 MySQL 主機、資料庫名、使用者、密碼。
-3. 勾選「匯入示範資料」（Demo 展示用；正式使用可取消）。
+3. 勾選「匯入示範資料」（示範用；正式使用可取消）。
 4. 按「開始安裝」。
 5. 成功後**立即刪除或重新命名 `install/` 資料夾**。
 
@@ -117,7 +117,7 @@ server {
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
     }
 
-    # Static + SPA
+# Frontend SPA
     location /demos/ot-tracking/ {
         try_files $uri $uri/ /demos/ot-tracking/index.html;
     }
@@ -127,7 +127,7 @@ server {
 }
 ```
 
-> 前端使用 hash 路由（`#/app/home`），所以靜態主機、任何子資料夾都可以直接運作；
+> 前端使用 hash 路由（`#/app/home`），所以前端主機、任何子資料夾都可以直接運作；
 > 即使沒有 SPA rewrite，重新整理頁面也不會 404。
 
 ---

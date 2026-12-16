@@ -96,7 +96,7 @@ npm start
 
 Open <http://localhost:4200>. The dev server proxies `/api` to `127.0.0.1:8080`.
 
-### Demo accounts
+### Sample accounts
 
 | Username | Password | Role |
 |---|---|---|
@@ -156,8 +156,8 @@ production-hardening checklist. Highlights:
 - HTTPS, HSTS, security headers
 - `api/config.php` and SQL dumps blocked by `.htaccess`
 
-**This is a demo-grade deployment by default.** Change the demo passwords,
-use HTTPS, and add backups before storing real staff data.
+**Change the sample passwords before using the system with real data.**
+Use HTTPS and add backups before storing real staff data.
 
 ---
 
@@ -165,8 +165,8 @@ use HTTPS, and add backups before storing real staff data.
 
 `db/seed.sql` contains 4 fictional staff accounts and 34 transactions.
 Names, phone numbers, remarks and document references are invented.
-Balances are preserved from the original migration for demonstration:
-Manager 29.50, Senior 18.00, Officer 43.00, Clerk 13.00 (total 103.50 hours).
+Sample balances: Manager 29.50, Senior 18.00, Officer 43.00, Clerk 13.00
+(total 103.50 hours).
 
 ---
 
